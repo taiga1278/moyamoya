@@ -1,0 +1,49 @@
+rules_version = '2';
+
+// モヤモヤ信号のルール
+// ・合言葉から作った64文字の部屋IDを知っている人だけが読み書きできる
+// ・部屋の一覧は誰も見られない
+// ・きろくの形が正しいものだけ保存できる
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function okRoom(room) {
+      return room.matches('^[0-9a-f]{64}$');
+    }
+
+    match /rooms/{room}/log/{id} {
+      allow get, list, delete: if okRoom(room);
+      allow create: if okRoom(room)
+        && request.resource.data.keys().hasOnly(['who', 'type', 'lv', 'pts', 'at'])
+        && request.resource.data.keys().hasAll(['who', 'type', 'lv', 'pts', 'at'])
+        && request.resource.data.who in ['t', 'n']
+        && request.resource.data.type in ['sig', 'care', 'use']
+        && request.resource.data.lv is number
+        && request.resource.data.pts is number
+        && request.resource.data.pts >= -50
+        && request.resource.data.pts <= 1
+        && request.resource.data.at is number;
+      allow update: if false;
+    }
+
+    match /rooms/{room}/settings/main {
+      allow get: if okRoom(room);
+      allow write: if okRoom(room)
+        && request.resource.data.keys().hasOnly(['goal', 'reward'])
+        && request.resource.data.goal is number
+        && request.resource.data.goal >= 3
+        && request.resource.data.goal <= 50
+        && request.resource.data.reward is string
+        && request.resource.data.reward.size() <= 60;
+    }
+
+    match /rooms/{room}/settings/acts {
+      allow get: if okRoom(room);
+      allow write: if okRoom(room)
+        && request.resource.data.keys().hasOnly(['a1', 'a2', 'a3'])
+        && request.resource.data.a1 is string && request.resource.data.a1.size() <= 40
+        && request.resource.data.a2 is string && request.resource.data.a2.size() <= 40
+        && request.resource.data.a3 is string && request.resource.data.a3.size() <= 40;
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "モヤモヤ信号",
+  "short_name": "モヤモヤ信号",
+  "description": "不安になったら合図、安心させたらポイント。二人で使うポイント記録アプリ。",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#e14f37",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

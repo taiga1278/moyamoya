@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>モヤモヤ信号</title>
+<meta name="theme-color" content="#e14f37">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="モヤモヤ信号">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--band:#e14f37;--bg:#fff;--ink:#3a1f1a;--mut:#86574c;--card:#fff;--soft:#fff1eb;--line:#f2d3c8;--acc:#c2255c;--onacc:#fff;--tai:#6fc2ee;--nana:#ff96b6}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--band:#4a1f2c;--bg:#1c1116;--ink:#fbe9e4;--mut:#c9a8a0;--card:#2a1820;--soft:#33202a;--line:#4d2c38;--acc:#ff8fb1;--onacc:#2a0f1a}}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Yu Gothic",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2{line-height:1.1;margin:0;font-weight:800}
+h2{font-size:24px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding-left:max(16px,4vw,env(safe-area-inset-left));padding-right:max(16px,4vw,env(safe-area-inset-right))}
+section{margin-top:36px}
+[hidden]{display:none!important}
+.btn{min-height:44px;border:2px solid var(--line);background:var(--card);border-radius:14px;padding:8px 16px;font-weight:800;margin-top:12px}
+.btn.main{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--band);color:#fff;padding:calc(22px + env(safe-area-inset-top)) 0 68px}
+header h1{font-size:clamp(34px,9vw,48px)}
+header .sub{margin:6px 0 0;font-size:17px}
+.board{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:6px;margin-top:14px}
+.pl{text-align:center}
+.pl svg{width:min(124px,100%);height:auto;display:block;margin:0 auto}
+.nm{font-weight:800;font-size:18px}
+.pt{font-size:clamp(46px,13vw,64px);font-weight:800;line-height:1;display:inline-block}
+.pt small{font-size:16px;margin-left:2px}
+.bar{height:10px;border-radius:9px;background:rgba(255,255,255,.32);overflow:hidden;margin:8px auto 4px;max-width:150px}
+.bar i{display:block;height:100%;width:0;background:#fff;border-radius:9px;transition:width .4s}
+.left{font-size:14px;min-height:1.5em}
+.use{margin-top:6px;background:#fff;color:#c2255c;border:0;border-radius:999px;padding:8px 14px;min-height:44px;font-weight:800}
+.sig{padding-bottom:70px}
+.sig svg{width:clamp(44px,12vw,64px);height:auto;display:block}
+.pop{animation:pop .5s}
+@keyframes pop{40%{transform:scale(1.25)}}
+</style>
+<header>
+  <div class="wrap">
+    <h1>モヤモヤ信号</h1>
+    <p class="sub">不安になったら合図、安心させたらポイント。</p>
+    <div class="board">
+      <div class="pl">
+        <svg viewBox="0 0 120 112" aria-hidden="true">
+          <ellipse cx="60" cy="106" rx="40" ry="5" fill="#000" opacity=".18"/>
+          <path d="M60 30V14" stroke="#3f8f45" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M60 15c4-9 12-11 17-9-3 7-10 10-17 9z" fill="#5fc062"/>
+          <path d="M60 17c-4-7-10-8-14-6 2 5 8 8 14 6z" fill="#4fae54"/>
+          <ellipse cx="60" cy="66" rx="48" ry="40" fill="#6fc2ee"/>
+          <path d="M12 66a48 40 0 0 0 96 0a48 27 0 0 1-96 0z" fill="#1d4f73" opacity=".18"/>
+          <ellipse cx="40" cy="44" rx="13" ry="7" fill="#fff" opacity=".45" transform="rotate(-22 40 44)"/>
+          <circle cx="46" cy="64" r="4.8" fill="#2b1a17"/><circle cx="74" cy="64" r="4.8" fill="#2b1a17"/>
+          <circle cx="47.6" cy="62.4" r="1.5" fill="#fff"/><circle cx="75.6" cy="62.4" r="1.5" fill="#fff"/>
+          <path d="M54 74q6 5 12 0" stroke="#2b1a17" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+          <ellipse cx="34" cy="74" rx="7" ry="4" fill="#ff7f9e" opacity=".55"/><ellipse cx="86" cy="74" rx="7" ry="4" fill="#ff7f9e" opacity=".55"/>
+        </svg>
+        <div class="nm" data-name="t">たいが</div>
+        <div class="pt" id="ptT">0<small>pt</small></div>
+        <div class="bar"><i id="barT"></i></div>
+        <div class="left" id="leftT"></div>
+        <button class="use" id="useT" data-p="t" hidden>ごほうびを使う</button>
+      </div>
+      <div class="sig">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M10 20q-6 12 0 24M4 14q-10 18 0 36" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"/>
+          <path d="M54 20q6 12 0 24M60 14q10 18 0 36" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"/>
+          <path d="M32 50C16 40 14 28 21 23c5-3 9 0 11 4 2-4 6-7 11-4 7 5 5 17-11 27z" fill="#fff"/>
+        </svg>
+      </div>
+      <div class="pl">
+        <svg viewBox="0 0 120 112" aria-hidden="true">
+          <ellipse cx="60" cy="106" rx="40" ry="5" fill="#000" opacity=".18"/>
+          <ellipse cx="60" cy="66" rx="48" ry="40" fill="#ff96b6"/>
+          <path d="M12 66a48 40 0 0 0 96 0a48 27 0 0 1-96 0z" fill="#8a1f44" opacity=".16"/>
+          <ellipse cx="40" cy="44" rx="13" ry="7" fill="#fff" opacity=".45" transform="rotate(-22 40 44)"/>
+          <g transform="translate(84 32)">
+            <circle cy="-8" r="6.5" fill="#fff"/><circle cx="7.6" cy="-2.5" r="6.5" fill="#fff"/><circle cx="4.7" cy="6.5" r="6.5" fill="#fff"/><circle cx="-4.7" cy="6.5" r="6.5" fill="#fff"/><circle cx="-7.6" cy="-2.5" r="6.5" fill="#fff"/>
+            <circle r="4.5" fill="#ffc93c"/>
+          </g>
+          <circle cx="46" cy="64" r="4.8" fill="#2b1a17"/><circle cx="74" cy="64" r="4.8" fill="#2b1a17"/>
+          <circle cx="47.6" cy="62.4" r="1.5" fill="#fff"/><circle cx="75.6" cy="62.4" r="1.5" fill="#fff"/>
+          <path d="M54 74q6 5 12 0" stroke="#2b1a17" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+          <ellipse cx="34" cy="74" rx="7" ry="4" fill="#ff5f86" opacity=".55"/><ellipse cx="86" cy="74" rx="7" ry="4" fill="#ff5f86" opacity=".55"/>
+        </svg>
+        <div class="nm" data-name="n">ななみ</div>
+        <div class="pt" id="ptN">0<small>pt</small></div>
+        <div class="bar"><i id="barN"></i></div>
+        <div class="left" id="leftN"></div>
+        <button class="use" id="useN" data-p="n" hidden>ごほうびを使う</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+.card{background:var(--card);border-radius:24px;box-shadow:0 10px 30px rgba(120,40,20,.2);padding:20px;margin-top:-48px;position:relative;border:1px solid var(--line)}
+.q{font-size:15px;color:var(--mut);margin:16px 0 6px;font-weight:800}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.seg button,.lv button{min-height:50px;border:2px solid var(--line);background:var(--soft);border-radius:16px;padding:8px 6px;font-weight:800;font-size:16px}
+.lv button span{display:block;font-size:13px;font-weight:500}
+.seg button[aria-pressed=true],.lv button[aria-pressed=true]{border-color:var(--acc);background:var(--acc);color:var(--onacc)}
+.hint{margin:12px 0 0;padding:12px 14px;border-radius:14px;background:var(--soft);font-size:16px}
+.go{width:100%;margin-top:16px;min-height:58px;border:0;border-radius:18px;background:var(--acc);color:var(--onacc);font-size:19px;font-weight:800}
+.go:disabled{opacity:.5;cursor:default}
+.st{font-size:13px;color:var(--mut);margin:10px 0 0;text-align:center}
+.card label{display:grid;gap:4px;font-weight:800;font-size:15px;margin-top:14px}
+.card input{font:inherit;font-size:16px;min-height:48px;border:2px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--card);color:var(--ink)}
+.note{font-size:14px;color:var(--mut);margin:10px 0 0}
+.err{color:var(--acc);font-weight:800;font-size:14px;margin:8px 0 0;min-height:1.4em}
+</style>
+<main class="wrap">
+
+<section class="card" id="pair" aria-labelledby="pairH" hidden>
+  <h2 id="pairH">はじめる</h2>
+  <p class="note">二人で同じ合言葉を入れると、同じきろくが見られるよ。</p>
+  <form id="pairForm">
+    <label for="code">合言葉（6文字以上）<input id="code" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64"></label>
+    <div class="q">あなたはどっち？</div>
+    <div class="seg" id="me">
+      <button type="button" data-v="t" aria-pressed="false" data-name="t">たいが</button>
+      <button type="button" data-v="n" aria-pressed="false" data-name="n">ななみ</button>
+    </div>
+    <p class="err" id="pairErr" role="alert"></p>
+    <button class="go" type="submit">はじめる</button>
+  </form>
+  <p class="note">合言葉は二人だけのひみつにしてね。知っている人なら誰でもきろくを見られるよ。</p>
+</section>
+
+<div id="appBody" hidden>
+<section class="card" aria-labelledby="recH">
+  <h2 id="recH">きろくする</h2>
+  <div class="q">だれが？</div>
+  <div class="seg" id="who">
+    <button data-v="t" aria-pressed="true" data-name="t">たいが</button>
+    <button data-v="n" aria-pressed="false" data-name="n">ななみ</button>
+  </div>
+  <div class="q">なにをした？</div>
+  <div class="seg" id="kind">
+    <button data-v="sig" aria-pressed="true">信号を出した</button>
+    <button data-v="care" aria-pressed="false">安心させてあげた</button>
+  </div>
+  <div class="q">モヤモヤのレベル</div>
+  <div class="lv" id="lv">
+    <button data-v="1" aria-pressed="true">Lv1<span>ちょっとモヤ</span></button>
+    <button data-v="2" aria-pressed="false">Lv2<span>けっこうモヤ</span></button>
+    <button data-v="3" aria-pressed="false">Lv3<span>だいぶモヤ</span></button>
+  </div>
+  <p class="hint" id="hint">相手のおへんじ → 「大好きだよ」と一言伝える</p>
+  <button class="go" id="go" disabled>+1 ポイント</button>
+  <p class="st" id="st" role="status">つないでいます…</p>
+</section>
+
+<style>
+.box{background:var(--soft);border-radius:24px;padding:20px}
+.box p{margin:0}
+.box form{display:grid;gap:12px;margin-top:12px}
+.box label{display:grid;gap:4px;font-weight:800;font-size:15px}
+.box input{font:inherit;font-size:16px;min-height:44px;border:2px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--card);color:var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row .btn{margin-top:0}
+.acts{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.acts li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;align-items:center;background:var(--card);border-radius:14px;padding:12px 14px}
+.acts b{color:var(--acc);font-size:15px}
+.acts span{overflow-wrap:anywhere}
+</style>
+<section aria-labelledby="acH">
+  <div class="box">
+    <h2 id="acH">安心のさせかた</h2>
+    <div id="actView">
+      <ul class="acts" id="actList"></ul>
+      <button class="btn" id="actEdit">させかたを変える</button>
+    </div>
+    <form id="actForm" hidden>
+      <label for="a1">Lv1 ちょっとモヤ<input id="a1" maxlength="40" autocomplete="off"></label>
+      <label for="a2">Lv2 けっこうモヤ<input id="a2" maxlength="40" autocomplete="off"></label>
+      <label for="a3">Lv3 だいぶモヤ<input id="a3" maxlength="40" autocomplete="off"></label>
+      <div class="row"><button class="btn main" type="submit">保存</button><button class="btn" type="button" id="actCancel">やめる</button></div>
+    </form>
+  </div>
+</section>
+
+<style>
+.rules ul{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.rules li{background:var(--soft);border-radius:16px;padding:14px 16px}
+.rules b{display:block;font-size:17px}
+.rules span{color:var(--mut);font-size:15px}
+</style>
+<section class="rules" aria-labelledby="ruH">
+  <h2 id="ruH">ルール</h2>
+  <ul>
+    <li><b>二人とも使える</b><span>どっちも、モヤっとしたら信号を出していい。</span></li>
+    <li><b>理由は言わなくていい</b><span>スタンプひとつ送るだけで大丈夫。</span></li>
+    <li><b>「誰と話してたの？」は聞かない</b><span>確認するためじゃなくて、安心させてもらうための合図。</span></li>
+    <li><b>すぐ返せないときは「あとでね」でOK</b><span>授業中や部活中もあるから、あとでちゃんと安心させればいい。</span></li>
+  </ul>
+</section>
+
+<style>
+.big{font-size:22px;font-weight:800;color:var(--acc);margin:10px 0 4px!important;overflow-wrap:anywhere}
+</style>
+<section aria-labelledby="rwH">
+  <div class="box">
+    <h2 id="rwH">ごほうび</h2>
+    <div id="rwView">
+      <p class="big" id="rwText">デートで好きなものをおごってもらえる</p>
+      <p><b id="goalTxt">10</b>pt たまったら交換できる</p>
+      <button class="btn" id="edit">ごほうびを変える</button>
+    </div>
+    <form id="rwForm" hidden>
+      <label for="rwIn">ごほうびの内容<input id="rwIn" maxlength="60" autocomplete="off"></label>
+      <label for="goalIn">ためるポイント（3〜50）<input id="goalIn" type="number" min="3" max="50" step="1" inputmode="numeric"></label>
+      <div class="row"><button class="btn main" type="submit">保存</button><button class="btn" type="button" id="cancel">やめる</button></div>
+    </form>
+  </div>
+</section>
+
+<style>
+.tot{margin:8px 0 0;color:var(--mut)}
+.log{list-style:none;padding:0;margin:10px 0 0}
+.log li{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.log .tm{font-size:13px;color:var(--mut);white-space:nowrap}
+.log .p{font-weight:800;color:var(--acc);white-space:nowrap}
+.log .x{min-width:44px;min-height:44px;border:0;background:none;color:var(--mut);border-radius:12px;font-size:14px}
+.log .x[data-arm="1"]{background:var(--acc);color:var(--onacc)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.empty{padding:20px;border-radius:16px;background:var(--soft);color:var(--mut);margin-top:10px}
+footer{color:var(--mut);font-size:13px;padding:40px 0 calc(48px + env(safe-area-inset-bottom))}
+footer p{margin:0 0 8px}
+.link{background:none;border:0;color:var(--mut);text-decoration:underline;padding:10px 0;min-height:44px;font-size:13px}
+.toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:16px;padding:6px 6px 6px 16px;display:flex;align-items:center;gap:10px;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:calc(100% - 32px);z-index:5}
+.toast span{white-space:nowrap}
+.toast button{white-space:nowrap;min-height:44px;border:0;border-radius:12px;background:transparent;color:inherit;font-weight:800;padding:0 12px;text-decoration:underline}
+</style>
+<section aria-labelledby="lgH">
+  <h2 id="lgH">きろく</h2>
+  <p class="tot" id="tot"></p>
+  <ul class="log" id="log"></ul>
+  <p class="empty" id="empty" hidden>まだきろくはありません。モヤっとしたら、まずは合図から。</p>
+  <button class="btn" id="more" hidden>もっと見る</button>
+</section>
+
+<footer>
+  <p id="mode"></p>
+  <button class="link" id="reset">この端末の合言葉を入れなおす</button>
+</footer>
+</div>
+</main>
+
+<div class="toast" id="toast" role="status" hidden><span id="tMsg"></span><button id="tUndo">取り消す</button></div>
+
+<script src="config.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
